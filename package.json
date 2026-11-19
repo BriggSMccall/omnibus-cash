@@ -1,0 +1,26 @@
+{
+  "name": "omnibus-cash-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Omnibus Cash settlement service and verification tools",
+  "type": "module",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test --test-concurrency=1 services/node/test/*.test.ts"
+  },
+  "dependencies": {
+    "@noble/curves": "2.5.0",
+    "@noble/hashes": "2.4.0",
+    "@noble/post-quantum": "0.8.0",
+    "@scure/base": "2.5.1",
+    "@solana/kit": "8.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.3",
+    "litesvm": "1.5.0",
+    "typescript": "7.0.2"
+  }
+}

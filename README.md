@@ -11,13 +11,13 @@
 
 **Omnibus Cash** is a custodial USDC account on Solana. Pay someone by their `.strt` handle, withdraw to a wallet, or use USDC to order a virtual card. Anyone with a signed receipt can check who issued it and whether the payment details have changed.
 
-Use this guide to trace a payment, [check a signed receipt](#quantum-proof) or [verify your balance offline](#verify-a-snapshot-offline). The [developer preview](#developer-preview) outlines the proposed Omnibus Core SDK.
+Use this guide to trace a payment, [check a signed receipt](#quantum-proof) or [verify your balance offline](#verify-a-snapshot-offline). Developers can [run the backend tests](#backend) locally or explore the [proposed API](#developer-preview).
 
 > **Available today** · Solana USDC, payments by handle, signed receipts and USDC reserve checks. Card orders depend on the issuer. Bills require an open, funded series.
 >
 > **Planned** · Native Bitcoin, Lightning, BTC ↔ USDC conversion, Bitcoin publication of reserve commitments and token-based discounts. Do not send BTC to a Solana deposit address.
 
-[Accounts](#accounts-and-payments) · [Cards and Bills](#cards-and-bills) · [Quantum Proof](#quantum-proof) · [Reserves](#proof-of-reserves) · [Fees](#fees-and-discounts) · [Roadmap](#product-roadmap) · [Developers](#developer-preview)
+[Accounts](#accounts-and-payments) · [Cards and Bills](#cards-and-bills) · [Quantum Proof](#quantum-proof) · [Reserves](#proof-of-reserves) · [Fees](#fees-and-discounts) · [Roadmap](#product-roadmap) · [Backend](#backend) · [API preview](#developer-preview)
 
 ## Accounts and payments
 
@@ -193,9 +193,31 @@ A designer receives **600 USDC** by handle and **0.01 BTC** at a Bitcoin address
 
 The proposed Bitcoin flow would show a native address for an on-chain payment or a BOLT 11 invoice for Lightning. Users would review the amount, routing fee and expiry before paying. A card order would draw from USDC. If the USDC balance were short, conversion would require a separate quote and confirmation.
 
+## Backend
+
+Use **Node.js 26** and npm. Run these commands from the repository root. The tests use synthetic accounts, temporary databases and local substitutes for external services. No wallet, API key or deposit is required.
+
+```sh
+npm ci
+npm run typecheck
+npm test
+```
+
+### Code map
+
+| Area | Where to start | What to inspect |
+| --- | --- | --- |
+| Account ledger | [ledger.ts](services/node/src/custody/ledger.ts) | Signed requests, balances, reservations and transfers between handles |
+| Revenue | [economics.ts](services/node/src/custody/economics.ts) | Integer arithmetic, rounding and the split of earned fees |
+| Request format | [custodial.ts](packages/sdk/src/custodial.ts) | Signature domain, payment references and account records |
+
+This branch preserves the **ledger** stage of the backend import. See `main` for the complete service.
+
+The operator service and shared protocol code use the [MIT license](packages/sdk/LICENSE).
+
 ## Developer preview
 
-**Omnibus Core** is the working name for the proposed public TypeScript interfaces. This documentation repository contains the guide and its artwork. The package names and methods below are proposals. The examples illustrate the intended behavior and cannot run against the hosted app.
+**Omnibus Core** is the working name for the proposed public TypeScript interfaces. The package names and methods below are proposals. The examples illustrate the intended behavior and cannot run against the hosted app.
 
 ### Money and identity
 
@@ -327,7 +349,7 @@ Use an independently fetched Bitcoin record and account amounts from the selecte
 
 ### Architecture
 
-The current service uses a React interface, a TypeScript and Node.js service, a SQLite ledger and Solana settlement. Omnibus maintains the ledger. The issuer operates issued cards. A future Bitcoin integration would add a Bitcoin node and Lightning channels with separate operating liquidity.
+The service runs on Node.js, records entries in SQLite and settles USDC on Solana. Omnibus maintains the ledger. The issuer operates issued cards. A future Bitcoin integration would add a Bitcoin node and Lightning channels with separate operating liquidity.
 
 <details>
 <summary><strong>Proposed public modules and their responsibilities</strong></summary>
@@ -345,10 +367,9 @@ The current service uses a React interface, a TypeScript and Node.js service, a 
 | `receipts` | Match payment documents against expected order details. |
 | `quantum-proof` | Enforce document type, version, trusted key identity and both signatures. |
 | `reserve-verifier` | Check reports, inclusion paths, asset coverage and future Bitcoin commitments. |
-| `react-widget` | Embed handle payments, invoice views and verification screens. |
 | `card-sandbox` | Simulate issuance, declines, delayed results, reservation releases and refunds. |
 
-A future release could include runnable examples, a sandbox, synthetic fixtures, test vectors and specifications. Important test cases include a changed destination, an expired quote, a duplicated payment, a revoked device, a missing signature, a modified proof and an attempt to treat a legacy document as v2.
+The proposed SDK would provide a separate sandbox and runnable examples. Important test cases include a changed destination, an expired quote, a duplicated payment, a revoked device, a missing signature, a modified proof and an attempt to treat a legacy document as v2.
 
 </details>
 
