@@ -210,8 +210,12 @@ npm test
 | Account ledger | [ledger.ts](services/node/src/custody/ledger.ts) | Signed requests, balances, reservations and transfers between handles |
 | Revenue | [economics.ts](services/node/src/custody/economics.ts) | Integer arithmetic, rounding and the split of earned fees |
 | Request format | [custodial.ts](packages/sdk/src/custodial.ts) | Signature domain, payment references and account records |
+| Settlement | [chain.ts](services/node/src/custody/chain.ts) | Deposit references, finalized changes in USDC balances and withdrawal confirmation |
+| Bills | [bills.ts](services/node/src/custody/bills.ts) | Funding rewards from earned treasury revenue and redeeming positions |
+| Receipts and reserves | [quantum.ts](services/node/src/custody/quantum.ts) · [verify-reserves.ts](tools/verify-reserves.ts) | Device signatures, report identity and account inclusion |
+| Bitcoin preview | [bitcoin.ts](services/node/src/custody/bitcoin.ts) | Optional Bitcoin, Lightning and conversion code under separate configuration |
 
-This branch preserves the **ledger** stage of the backend import. See `main` for the complete service.
+This branch preserves the **settlement** stage of the backend import. See `main` for the complete service.
 
 The operator service and shared protocol code use the [MIT license](packages/sdk/LICENSE).
 
