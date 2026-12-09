@@ -214,10 +214,11 @@ npm test
 | Bills | [bills.ts](services/node/src/custody/bills.ts) | Funding rewards from earned treasury revenue and redeeming positions |
 | Receipts and reserves | [quantum.ts](services/node/src/custody/quantum.ts) · [verify-reserves.ts](tools/verify-reserves.ts) | Device signatures, report identity and account inclusion |
 | Bitcoin preview | [bitcoin.ts](services/node/src/custody/bitcoin.ts) | Optional Bitcoin, Lightning and conversion code under separate configuration |
+| Virtual cards | [cards.ts](services/node/src/custody/cards.ts) · [vibed.ts](services/node/src/custody/vibed.ts) · [buvei.ts](services/node/src/buvei.ts) | Expiring quotes, one reservation per order, issuance and reconciliation |
 
-This branch preserves the **settlement** stage of the backend import. See `main` for the complete service.
+This branch preserves the **cards** stage of the backend import. See `main` for the complete service.
 
-The operator service and shared protocol code use the [MIT license](packages/sdk/LICENSE).
+The operator service and shared protocol code use the [MIT license](packages/sdk/LICENSE). The country calling code dataset has its [own license](packages/sdk/src/card-countries.LICENSE).
 
 ## Developer preview
 
