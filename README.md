@@ -215,8 +215,19 @@ npm test
 | Receipts and reserves | [quantum.ts](services/node/src/custody/quantum.ts) · [verify-reserves.ts](tools/verify-reserves.ts) | Device signatures, report identity and account inclusion |
 | Bitcoin preview | [bitcoin.ts](services/node/src/custody/bitcoin.ts) | Optional Bitcoin, Lightning and conversion code under separate configuration |
 | Virtual cards | [cards.ts](services/node/src/custody/cards.ts) · [vibed.ts](services/node/src/custody/vibed.ts) · [buvei.ts](services/node/src/buvei.ts) | Expiring quotes, one reservation per order, issuance and reconciliation |
+| HTTP service | [main.ts](services/node/src/custody/main.ts) | Route registration, service configuration and worker startup |
 
-This branch preserves the **cards** stage of the backend import. See `main` for the complete service.
+### Trace one payment
+
+Start with the [settlement tests](services/node/test/custody.test.ts). Follow a deposit reference into the ledger, then compare the sender’s debit with the recipient’s credit. For a different failure mode, read the [issuer tests](services/node/test/custody-vibed.test.ts). They exercise the gap between creating a card and confirming its opening balance.
+
+**Operational boundary.** Running the service connects to Solana mainnet. Startup requires `RPC_URL`, `NODE_KEY`, `CUSTODY_DB_PATH` and `CUSTODY_TREASURY_FILE`. Keep sensitive files outside the checkout. The public tree excludes deployment credentials, customer data and operator configuration. The presence of a provider adapter does not establish availability on the hosted service.
+
+### Source history
+
+The public import combines three stages of development. The request router and rate limiter match the October 7, 2026 Git revision `6881f03`. Revenue calculations, recovery logic and history tests match the November 25 source archive. The December 16 export integrates the current service and test fixtures. The import commits record when this repository received the code.
+
+The `backend/ledger`, `backend/settlement` and `backend/cards` branches preserve successive stages of the import. Use `main` for the complete service.
 
 The operator service and shared protocol code use the [MIT license](packages/sdk/LICENSE). The country calling code dataset has its [own license](packages/sdk/src/card-countries.LICENSE).
 
